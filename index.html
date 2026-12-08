@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>最终身份计划 · Final Identity Plan</title>
+  <meta name="description" content="最终身份计划：RSA 与 ECC 正面临量子计算与实现攻击的压力；格密码学仍然年轻；哈希函数是最古老、被研究得最透彻的密码原语之一。身份的安全性锚定在四个构造不同的哈希上。">
+  <meta name="theme-color" content="#f4f0e6">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23131311'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Georgia,serif' font-size='23' fill='%23f4f0e6'%3EFI%3C/text%3E%3C/svg%3E">
+  <style>
+    :root {
+      --paper: #f4f0e6;
+      --paper-light: #faf7ef;
+      --ink: #131311;
+      --muted: #676258;
+      --rule: #d3ccbd;
+      --serif: "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", "STSong", serif;
+      --serif-en: "Noto Serif", "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      --sans: "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      --mono: "SFMono-Regular", "Cascadia Mono", "Liberation Mono", "Menlo", monospace;
+      --page-pad: clamp(24px, 5.4vw, 84px);
+    }
+
+    * { box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      background:
+        radial-gradient(1100px 700px at 82% -8%, var(--paper-light), transparent 64%),
+        var(--paper);
+      color: var(--ink);
+      font-family: var(--serif);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      z-index: 0;
+      inset: 0;
+      pointer-events: none;
+      opacity: .055;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.38'/%3E%3C/svg%3E");
+      background-size: 180px 180px;
+    }
+
+    body::after {
+      content: "";
+      position: fixed;
+      z-index: 5;
+      inset: 0 0 auto;
+      height: 7px;
+      background: var(--ink);
+      pointer-events: none;
+    }
+
+    ::selection {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    a {
+      color: inherit;
+      text-underline-offset: 4px;
+      text-decoration-thickness: 1px;
+    }
+
+    a:focus-visible {
+      outline: 2px solid var(--ink);
+      outline-offset: 6px;
+    }
+
+    .skip-link {
+      position: fixed;
+      z-index: 20;
+      top: -80px;
+      left: 24px;
+      display: grid;
+      gap: 2px;
+      padding: 10px 14px;
+      background: var(--ink);
+      color: var(--paper);
+      font-family: var(--sans);
+      font-size: 10px;
+      letter-spacing: .08em;
+      text-decoration: none;
+      transition: top .2s ease;
+    }
+
+    .skip-link:focus { top: 20px; }
+
+    .page {
+      position: relative;
+      z-index: 1;
+    }
+
+    .wrap {
+      width: 100%;
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 0 var(--page-pad);
+    }
+
+    .cn { margin: 0; }
+
+    .en {
+      margin: 0;
+      font-family: var(--sans);
+      font-size: 8.5px;
+      font-weight: 500;
+      line-height: 1.55;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* Masthead */
+    .masthead {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 28px;
+      padding: 36px 0 20px;
+      border-bottom: 1px solid var(--ink);
+    }
+
+    .brand .cn {
+      font-family: var(--sans);
+      font-size: clamp(15px, 4.4vw, 19px);
+      font-weight: 700;
+      letter-spacing: .09em;
+    }
+
+    .brand .en {
+      margin-top: 5px;
+      font-size: clamp(8.5px, 2.45vw, 10.5px);
+      letter-spacing: .2em;
+    }
+
+    .brand-version {
+      margin-left: .6em;
+      font-weight: 700;
+      letter-spacing: .06em;
+    }
+
+    /* Body */
+    .body {
+      padding: clamp(22px, 3vw, 40px) 0 clamp(24px, 3.2vw, 44px);
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .copy {
+      max-width: 860px;
+    }
+
+    .copy .pair + .pair {
+      margin-top: clamp(16px, 3vw, 42px);
+    }
+
+    .copy .cn {
+      max-width: 100%;
+      font-family: var(--serif);
+      font-size: min(28px, calc((100vw - 2 * var(--page-pad)) / 25.4));
+      line-height: 1.78;
+      letter-spacing: .005em;
+      white-space: nowrap;
+    }
+
+    .copy .en {
+      max-width: 100%;
+      margin-top: clamp(3px, .6vw, 8px);
+      font-family: var(--serif-en);
+      font-size: min(13.5px, calc((100vw - 2 * var(--page-pad)) / 40.8));
+      line-height: 1.75;
+      letter-spacing: .015em;
+      text-transform: none;
+      color: var(--muted);
+      white-space: nowrap;
+    }
+
+    .copy .conclusion .cn {
+      font-weight: 700;
+    }
+
+    .copy .conclusion .en {
+      color: var(--ink);
+    }
+
+    /* Links */
+    .links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: clamp(28px, 5vw, 56px);
+      padding: clamp(18px, 2.6vw, 30px) 0;
+    }
+
+    .link {
+      display: inline-grid;
+      gap: 4px;
+      padding-bottom: 7px;
+      border-bottom: 1px solid var(--ink);
+      text-decoration: none;
+    }
+
+    .link .cn {
+      font-family: var(--sans);
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: .1em;
+    }
+
+    .link .en { font-size: 8px; }
+
+    .link:hover .cn,
+    .link:focus-visible .cn {
+      text-decoration: underline;
+      text-underline-offset: 4px;
+    }
+
+    /* Footer */
+    .footer {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+      padding: 20px 0 34px;
+      border-top: 1px solid var(--rule);
+    }
+
+    .footer .cn {
+      font-family: var(--sans);
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: .09em;
+    }
+
+    .footer .en { margin-top: 4px; }
+
+    .footer-url {
+      grid-column: 1 / -1;
+      margin-top: 8px;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .01em;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-url:hover { color: var(--ink); }
+
+    .license {
+      grid-column: 1 / -1;
+      margin-top: 24px;
+      padding-top: 18px;
+      border-top: 1px solid var(--rule);
+      text-align: center;
+    }
+
+    .license .cn {
+      font-family: var(--sans);
+      font-size: 11px;
+      line-height: 1.7;
+      letter-spacing: .05em;
+      color: var(--muted);
+    }
+
+    .license .en {
+      margin-top: 4px;
+      font-family: var(--sans);
+      font-size: 8px;
+      line-height: 1.7;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    .license a {
+      color: inherit;
+      text-decoration: underline;
+      text-underline-offset: 3px;
+    }
+
+    .footer-repo {
+      grid-column: 1 / -1;
+      margin-top: 5px;
+      text-align: left;
+      font-family: var(--mono);
+      font-size: 10px;
+      letter-spacing: .01em;
+      color: var(--muted);
+      text-decoration: none;
+    }
+
+    .footer-repo:hover { color: var(--ink); }
+
+    @media (max-width: 620px) {
+      .masthead { padding-top: 28px; }
+
+      .footer {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .skip-link { transition: none; }
+    }
+
+    @media print {
+      body { background: #fff; }
+      body::before, body::after { display: none; }
+      .wrap { max-width: none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">
+    <span>跳到正文</span>
+    <span class="en" lang="en">Skip to content</span>
+  </a>
+
+  <div class="page">
+    <main id="main">
+      <div class="wrap">
+        <header class="masthead">
+          <div class="brand">
+            <p class="cn">最终身份计划<span class="brand-version">V1</span></p>
+            <p class="en" lang="en">Final Identity Plan<span class="brand-version">V1</span></p>
+          </div>
+        </header>
+
+        <section class="body" aria-label="安全判断 / Security rationale">
+          <div class="copy">
+            <div class="pair">
+              <p class="cn">RSA 与 ECC，正面临量子计算与实现攻击的双重压力。</p>
+              <p class="en" lang="en">RSA and ECC face pressure from quantum computing and implementation attacks.</p>
+            </div>
+
+            <div class="pair">
+              <p class="cn">格密码学很年轻，也仍在接受高强度的密码分析。</p>
+              <p class="en" lang="en">Lattice cryptography is young, and still under intense cryptanalysis.</p>
+            </div>
+
+            <div class="pair">
+              <p class="cn">哈希函数则是最古老、被研究得最透彻的密码原语之一。</p>
+              <p class="en" lang="en">Hash functions are among the oldest and most thoroughly studied primitives.</p>
+            </div>
+
+            <div class="pair">
+              <p class="cn">所以我们不把身份押在单一数学难题上。</p>
+              <p class="en" lang="en">So we do not anchor identity in a single hard problem.</p>
+            </div>
+
+            <div class="pair">
+              <p class="cn">我们把身份的不可伪造性，放在四个构造不同的哈希上。</p>
+              <p class="en" lang="en">We anchor identity unforgeability in four differently constructed hashes.</p>
+            </div>
+
+            <div class="pair conclusion">
+              <p class="cn">只要其中一个未被攻破，身份就不可伪造。</p>
+              <p class="en" lang="en">As long as one remains unbroken, identity is unforgeable.</p>
+            </div>
+
+            <div class="pair">
+              <p class="cn">在密钥未泄露、实现正确的前提下。</p>
+              <p class="en" lang="en">Provided the keys are uncompromised and the implementation is correct.</p>
+            </div>
+          </div>
+        </section>
+
+        <nav class="links" aria-label="演示与实现 / Demo and implementations">
+          <a class="link" href="https://demo.finalidentityplan.org/" target="_blank" rel="noopener">
+            <span class="cn">在线演示</span>
+            <span class="en" lang="en">Live demo</span>
+          </a>
+          <a class="link" href="https://github.com/finalidentityplan/v1-core-spec" target="_blank" rel="noopener">
+            <span class="cn">核心规范</span>
+            <span class="en" lang="en">Core specification</span>
+          </a>
+          <a class="link" href="https://github.com/finalidentityplan/v1-core-reference-implementation" target="_blank" rel="noopener">
+            <span class="cn">核心参考实现</span>
+            <span class="en" lang="en">Core reference implementation</span>
+          </a>
+          <a class="link" href="https://github.com/finalidentityplan/v1-shell-cert-spec" target="_blank" rel="noopener">
+            <span class="cn">证书编码</span>
+            <span class="en" lang="en">Certificate encoding</span>
+          </a>
+          <a class="link" href="https://github.com/finalidentityplan/v1-shell-icons-spec" target="_blank" rel="noopener">
+            <span class="cn">公钥哈希图标映射</span>
+            <span class="en" lang="en">Public key hash icon mapping</span>
+          </a>
+          <a class="link" href="https://github.com/finalidentityplan/v1-shell-paper-generator" target="_blank" rel="noopener">
+            <span class="cn">公钥分发函生成</span>
+            <span class="en" lang="en">Public Key Distribution Letter generator</span>
+          </a>
+        </nav>
+
+        <footer class="footer">
+          <a class="footer-url" href="https://finalidentityplan.org/">https://finalidentityplan.org/</a>
+          <a class="footer-repo" href="https://github.com/finalidentityplan/" target="_blank" rel="noopener">https://github.com/finalidentityplan/</a>
+          <div class="license">
+            <p class="cn">本网页以 <a href="https://creativecommons.org/publicdomain/zero/1.0/" target="_blank" rel="license noopener">CC0</a> 发布，放弃所有版权。</p>
+            <p class="en" lang="en">THIS WEBPAGE IS RELEASED UNDER CC0.<br>ALL COPYRIGHTS ARE WAIVED.</p>
+          </div>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+
+
+</body>
+</html>
