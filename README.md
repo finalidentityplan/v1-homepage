@@ -2,7 +2,7 @@
 
 Website: [finalidentityplan.org](https://finalidentityplan.org)
 
-Repository: https://github.com/finalidentityplan/homepage
+Repository: https://github.com/finalidentityplan/v1-homepage
 
 The public homepage of the Final Identity Plan: a single static page, no build
 step, no JavaScript, no external assets. It introduces the project, states the
@@ -40,7 +40,7 @@ entry point and must stay at the repository root.
 | [v1-shell-cert-spec](https://github.com/finalidentityplan/v1-shell-cert-spec) | certificate transport encoding (Base32, Data Matrix) |
 | [v1-shell-icons-spec](https://github.com/finalidentityplan/v1-shell-icons-spec) | H icon mapping and assets |
 | [v1-shell-paper-generator](https://github.com/finalidentityplan/v1-shell-paper-generator) | certificate to A4 PNG (Rust, native + wasm) |
-| [demo](https://github.com/finalidentityplan/demo) | browser demo (core wasm + paper wasm) |
+| [v1-demo](https://github.com/finalidentityplan/v1-demo) | browser demo (core wasm + paper wasm) |
 
 ## License
 
