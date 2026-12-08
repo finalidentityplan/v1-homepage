@@ -5,9 +5,12 @@ Website: [finalidentityplan.org](https://finalidentityplan.org)
 Repository: https://github.com/finalidentityplan/homepage
 
 The public homepage of the Final Identity Plan: a single static page, no build
-step, no JavaScript, no external assets. It introduced the project, states the
-security assumption in one sentence, and links the specification and
-implementation repositories plus the live demo.
+step, no JavaScript, no external assets. It introduces the project, states the
+security assumption in one sentence, and links the web demo plus the
+specification and implementation repositories.
+
+The first item in the link row is a primary button, "打开网页演示 / Open the web
+demo", pointing at https://demo.finalidentityplan.org/.
 
 ## Content
 

@@ -215,6 +215,28 @@
 
     .link .en { font-size: 8px; }
 
+    .link.primary {
+      padding: 10px 18px;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+    }
+
+    .link.primary .cn,
+    .link.primary .en { color: var(--paper); }
+
+    .link.primary .en { opacity: .72; }
+
+    .link.primary:hover,
+    .link.primary:focus-visible {
+      background: transparent;
+    }
+
+    .link.primary:hover .cn,
+    .link.primary:focus-visible .cn { color: var(--ink); text-decoration: none; }
+
+    .link.primary:hover .en,
+    .link.primary:focus-visible .en { color: var(--ink); }
+
     .link:hover .cn,
     .link:focus-visible .cn {
       text-decoration: underline;
@@ -372,9 +394,9 @@
         </section>
 
         <nav class="links" aria-label="演示与实现 / Demo and implementations">
-          <a class="link" href="https://demo.finalidentityplan.org/" target="_blank" rel="noopener">
-            <span class="cn">在线演示</span>
-            <span class="en" lang="en">Live demo</span>
+          <a class="link primary" href="https://demo.finalidentityplan.org/" target="_blank" rel="noopener">
+            <span class="cn">打开网页演示</span>
+            <span class="en" lang="en">Open the web demo</span>
           </a>
           <a class="link" href="https://github.com/finalidentityplan/v1-core-spec" target="_blank" rel="noopener">
             <span class="cn">核心规范</span>
